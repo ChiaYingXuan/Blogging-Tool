@@ -1,0 +1,187 @@
+/* Style for the body */
+body{
+    background: linear-gradient(to bottom, white, #e0bbff); /* Apply a gradient background to the body */
+    background-repeat: no-repeat;
+    background-size: cover;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Style for the body of the reader home page */
+.home-page-body{
+    height: 100vh;
+}
+
+/* Style for the body of the reader article page */
+.article-page-body{
+    height: 100%;
+}
+
+/* Container for the whole content */
+.container {
+    width: 80%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Common styles for all page titles */
+.page-title {
+    font-size: 2.5em;
+    text-align: center;
+    margin: 30px 0 10px 0; /* Adjust the bottom margin to reduce space */
+}
+
+/* Author details */
+.author-details {
+    font-size: 1.2em;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Button container styles */
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Button styles */
+.button {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 1em;
+    color: white;
+    background-color: #4b0082; /* Indigo */
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+/* Button style when hovered over */
+.button:hover {
+    background-color: #7a5f9a;
+    transform: translateY(-3px);
+}
+
+/* Flex container for articles */
+.article-container {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    width: 70%;
+    box-sizing: border-box;
+    font-size: large;
+    padding: 0;
+    margin: 0;
+}
+
+/* Style for each article */
+.article {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    box-sizing: border-box;
+}
+
+/* Style for each article link*/
+.article a {
+    text-decoration: none;
+    color: #333;
+    font-size: 20px;
+    font-weight: bold;
+    margin-right: 10px;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Style for each article link when hovered over*/
+.article a:hover {
+    color: #a5a5a5fb;
+}
+
+/* Style for each article date*/
+.article .date {
+    font-size: 14px;
+    color: #777;
+}
+
+/* Style for form group (each input + label pair) */
+.form-group {
+    margin-bottom: 15px;
+}
+
+/* Style for form labels */
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Style for form inputs */
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+/* Style for back button */
+.back-to-home
+{
+    margin-bottom: 153px;
+}
+
+/* Style for comments container */
+.comments-container {
+    display: flex;
+    flex-direction: column;
+    width: 70%;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #f0f0f0a1;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Style for comments textbox */
+textarea {
+    width: 100%;
+    resize: none; /* no resizing allowed */
+}
+
+/* Ensure the list displays items vertically */
+.comments-list {
+    list-style-type: none; /* Remove default bullet points */
+    padding: 0;            /* Remove default padding */
+    margin: 0;             /* Remove default margin */
+}
+
+/* Style for comment item */
+.comment-item {
+    padding: 10px;   /* Add padding for space inside each comment */
+    margin-bottom: 10px;  /* Add space between comments */
+    border-bottom: 1px solid #ddd; /* Add a bottom border to separate comments */
+}
+
+.comment-item strong {
+    font-weight: bold;     /* Make the commenter’s name bold */
+}
+
+.comment-item em {
+    display: block;        /* Make the timestamp appear on a new line */
+    font-size: 0.9em;      /* Make the timestamp slightly smaller */
+    color: #666;           /* Change the color of the timestamp */
+}

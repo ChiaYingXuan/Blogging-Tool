@@ -1,0 +1,45 @@
+<!-- Extension: Add a moderation feature for comments. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Author Comments Management</title>
+    <link rel="stylesheet" href="/author.css">
+</head>
+<body class="moderate-page-body">
+    <div class="container">
+        <h1 class="page-title">Author Comments Management</h1>
+        <div class="moderatComments-container">
+            <h2>Comments for Moderation</h2>
+            <ul>
+                <% comments.forEach(comment => { %>
+                    <li>
+                        <p><strong><%= comment.name %>:</strong> <%= comment.comment %></p>
+                        <p>Posted on <%= new Date(comment.created_at).toLocaleString() %></p>
+                        <!-- Buttons for moderating comments -->
+                        <div class="button-container">
+                            <!-- Approve button -->
+                            <div class="form-group">
+                                <form action="/author/approve-comments/<%= comment.id %>" method="POST">
+                                    <button type="submit" class="button">Approve</button>
+                                </form>
+                            </div>
+                            <!-- Delete button -->
+                            <div class="form-group">
+                                <form action="/author/delete-comments/<%= comment.id %>" method="POST">
+                                    <button type="submit" class="button">Delete</button>
+                                </form>
+                            </div>
+                        </div>
+                    </li>
+                <% }); %>
+            </ul>
+        </div>
+        <!-- Back button to Author Home Page -->
+        <div class="back-to-home">
+            <a href="/author/home" class="button">Back to Author Home Page</a>
+        </div>
+    </div>
+</body>
+</html>

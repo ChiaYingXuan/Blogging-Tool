@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Author Edit Article Page</title>
+    <link rel="stylesheet" type="text/css" href="/author.css">
+</head>
+<body class="edit-page-body">
+    <div class="container">
+        <!-- Title -->
+        <h1 class="page-title">Author Edit Article Page</h1>
+
+        <!-- Display article details -->
+        <div class="article-details">
+            <p><strong>Title:</strong> <%= article.title %></p>
+            <p><strong>Created:</strong> <%= new Date(article.created_at).toLocaleDateString('en-UK', { year: 'numeric', month: 'numeric', day: 'numeric' }) %> <%= new Date(article.created_at).toLocaleTimeString('en-UK', { hour: '2-digit', minute: '2-digit' }) %></p>
+            <% if (article.is_draft && article.last_modified_at) { %>
+                <p><strong>Last Modified:</strong>
+                    <%= new Date(article.last_modified_at).toLocaleDateString('en-UK', { year: 'numeric', month: 'numeric', day: 'numeric' }) %>
+                    <%= new Date(article.last_modified_at).toLocaleTimeString('en-UK', { hour: '2-digit', minute: '2-digit' }) %>
+                </p>
+            <% } else { %>
+                <p><strong>Last Modified: --- </strong></p>
+            <% } %>
+        </div>
+
+        <!-- Edit article form -->
+        <div class="articleContent-container">
+            <form action="/author/edit/<%= article.id %>" method="POST">
+                <!-- Edit title -->
+                <div class="form-group">
+                    <label for="title">Article Title:</label>
+                    <input type="text" id="title" name="title" value="<%= article.title %>">
+                </div>
+                <!-- Edit article content -->
+                <div class="form-group">
+                    <label for="content">Article Content:</label>
+                    <textarea id="content" name="content" rows="10" required><%= article.content %></textarea>
+                </div>
+                <!-- Submit changes button -->
+                <button type="submit" class="button">Submit Changes</button>
+            </form>
+        </div>
+
+        <!-- Back button to Author Home Page -->
+        <div class="back-to-home">
+            <a href="/author/home" class="button">Back to Author Home Page</a>
+        </div>
+    </div>
+</body>
+</html>

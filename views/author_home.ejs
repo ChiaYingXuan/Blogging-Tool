@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Author Home Page</title>
+    <link rel="stylesheet" href="/author.css">
+</head>
+<body class="home-page-body">
+    <div class="container">
+        <!-- Title -->
+        <h1 class="page-title">Author Home Page</h1>
+
+        <!-- Display blog title and author name -->
+        <div class="author-details">
+            <p><strong>Blog Title:</strong> <%= currentSettings ?currentSettings.blogTitle : 'N/A' %></p>
+            <p><strong>Author Name:</strong> <%= currentSettings ?currentSettings.authorName : 'N/A' %></p>
+        </div>
+
+        <!-- Settings and create draft article -->
+        <div class="button-container">
+            <a href="/author/settings" class="button">Settings</a>
+            <!-- Form to create new draft article -->
+            <form action="/author/create-draft" method="POST">
+                <button type="submit" class="button">Create new draft</button>
+            </form>
+        </div>
+        
+        <!-- Display published articles and draft articles -->
+        <div class="article-container">
+            <!-- Display published articles -->
+            <div class="article-column">
+                <h2>Published Articles</h2>
+                <ul>
+                    <% publishedArticles.forEach(article => { %>
+                    <li>
+                        <h3><%= article.title %></h3>
+                        <p>Created: <%= new Date(article.created_at).toLocaleDateString('en-UK', { year: 'numeric', month: 'numeric', day: 'numeric' }) %> <%= new Date(article.created_at).toLocaleTimeString('en-UK', { hour: '2-digit', minute: '2-digit' }) %></p>
+                        <p>Published: <%= new Date(article.published_at).toLocaleDateString('en-UK', { year: 'numeric', month: 'numeric', day: 'numeric' }) %> <%= new Date(article.published_at).toLocaleTimeString('en-UK', { hour: '2-digit', minute: '2-digit' }) %></p>
+                        <p>Last Modified: <%= new Date(article.last_modified_at).toLocaleDateString('en-UK', { year: 'numeric', month: 'numeric', day: 'numeric' }) %> <%= new Date(article.last_modified_at).toLocaleTimeString('en-UK', { hour: '2-digit', minute: '2-digit' }) %></p>
+                        <p>Reads: <%= article.reads %></p>
+                        <p>Likes: <%= article.likes %></p>
+                        <p>Disikes: <%= article.dislikes %></p>
+                        <div class="button-container">
+                            <!-- Moderation button -->
+                            <a href="/author/moderate-comments" class="button">Moderate Comments</a>
+                            <!-- Share button -->
+                            <a href="/reader/article/<%= article.id %>?clicked=true" class="button">Share</a>
+                            <!-- Delete button -->
+                            <form action="/author/delete/<%= article.id %>" method="POST">
+                                <button type="submit" class="button">Delete</button>
+                            </form>
+                        </div>
+                    </li>
+                    <% }) %>
+                </ul>
+            </div>
+            <!-- Display draft articles -->
+            <div class="article-column">
+                <h2>Draft Articles</h2>
+                <ul>
+                <% draftArticles.forEach(article => { %>
+                    <li>
+                        <h3><a href="/author/edit/<%= article.id %>"><%= article.title %></a></h3>
+                        <p>Created: <%= new Date(article.created_at).toLocaleDateString('en-UK', { year: 'numeric', month: 'numeric', day: 'numeric' }) %> <%= new Date(article.created_at).toLocaleTimeString('en-UK', { hour: '2-digit', minute: '2-digit' }) %></p>
+                        <% if (article.is_draft && article.last_modified_at) { %>
+                            <p><strong>Last Modified:</strong>
+                                <%= new Date(article.last_modified_at).toLocaleDateString('en-UK', { year: 'numeric', month: 'numeric', day: 'numeric' }) %>
+                                <%= new Date(article.last_modified_at).toLocaleTimeString('en-UK', { hour: '2-digit', minute: '2-digit' }) %>
+                            </p>
+                        <% } else { %>
+                            <p>Last Modified: --- </p>
+                        <% } %>
+                        <div class="button-container">
+                            <!-- Publish button -->
+                            <form action="/author/publish/<%= article.id %>" method="POST">
+                                <button type="submit" class="button">Publish</button>
+                            </form>
+                            <!-- Delete button -->
+                            <form action="/author/delete/<%= article.id %>" method="POST">
+                                <button type="submit" class="button">Delete</button>
+                            </form>
+                        </div>
+                    </li>
+                <% }) %>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

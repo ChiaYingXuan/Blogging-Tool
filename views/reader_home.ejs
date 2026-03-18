@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reader Home Page</title>
+    <link rel="stylesheet" href="/reader.css">
+</head>
+<body class="home-page-body">
+    <div class="container"> 
+        <!-- Title -->
+        <h1 class="page-title"> Reader Home Page</h1>
+
+        <!-- Display blog title and author name -->
+        <div class="author-details">
+            <h2><%= blogTitle %></h2>
+            <p>By <%= authorName %></p>
+        </div>
+    
+        <!-- List of published articles -->
+        <div class="article-container">
+            <% articles.forEach(article => { %>
+            <li class="article">
+                <a href="/reader/article/<%= article.id %>?clicked=true"><%= article.title %></a>
+                <span class="date"><%= new Date(article.published_at).toLocaleDateString('en-UK', { year: 'numeric', month: 'numeric', day: 'numeric' }) %> <%= new Date(article.published_at).toLocaleTimeString('en-UK', { hour: '2-digit', minute: '2-digit' }) %></span>
+            </li>
+            <% }); %>
+        </div>
+    </div>
+</body>
+</html>

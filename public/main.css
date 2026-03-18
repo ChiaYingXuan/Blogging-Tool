@@ -1,0 +1,65 @@
+/* Style for the body */
+body {
+  background: linear-gradient(to bottom,white,#e0bbff); /* Apply a gradient background to the body */
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Center content vertically */
+  align-items: center; /* Center content horizontally */
+  height: 100vh; /* Full viewport height */
+  margin: 0; /* Remove default margin */
+  font-family: Arial, sans-serif; /* Set a default font */
+}
+
+/* Centering the title of the website */
+.main-page title {
+  text-align: center; /* Center the title text */
+  margin-bottom: 20px; /* Add some space below the title */
+  color: black; /* Title text color */
+}
+
+/* Button styles */
+.button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 10px 20px;
+    font-size: 1em;
+    color: white;
+    background-color: #4b0082; /* Indigo */
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+/* Button style when hovered over */
+.button:hover {
+    background-color: #7a5f9a;
+    transform: translateY(-3px);
+}
+
+/* Flexbox container */
+.button-container {
+  display: flex;
+  justify-content: space-between; /* Distribute space between items */
+  align-items: center; /* Align items vertically centered */
+  max-width: 600px; /* Adjust max-width as needed */
+  margin: 0 auto; /* Center container horizontally */
+}
+
+/* Reset list styling */
+ul {
+  list-style-type: none; /* Remove bullet points */
+  padding: 0; /* Remove padding */
+  margin: 0; /* Remove margin */
+  display: flex; /* Use flexbox for ul */
+  width: 50%;
+}
+
+/* List items */
+li {
+  flex: 1; /* Make list items take equal space */
+  display: flex;
+  justify-content: center; /* Center buttons within list items */
+}

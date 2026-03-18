@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Author Settings Page</title>
+    <link rel="stylesheet" href="/author.css">
+</head>
+<body class="settings-page-body">
+    <div class="container">
+        <!-- Title -->
+        <h1 class="page-title">Author Settings Page</h1>
+
+        <!-- Display blog title and author name -->
+        <div class="author-details">
+            <p><strong>Blog Title:</strong> <%= currentSettings ?currentSettings.blogTitle : 'N/A' %></p>
+            <p><strong>Author Name:</strong> <%= currentSettings ?currentSettings.authorName : 'N/A' %></p>
+        </div>
+
+        <!-- Form to update blog title and author name -->
+        <div class="settings-container">
+            <form action="/author/update-settings" method="POST" onsubmit="return validateForm()">
+                <!-- Update title -->
+                <div class="form-group">
+                    <label for="blogTitle">Update Blog Title:</label>
+                    <input type="text" id="blogTitle" name="blogTitle" value="<%= currentSettings.blogTitle %>">
+                </div>
+                <!-- Update name -->
+                <div class="form-group">
+                    <label for="authorName">Update Author Name:</label>
+                    <input type="text" id="authorName" name="authorName" value="<%= currentSettings.authorName %>">
+                </div>
+                <!-- Save settings button -->
+                <button type="submit" class="button">Save Settings</button>
+            </form>
+        </div>
+
+        <!-- Back button to Author Home Page -->
+        <div class="back-to-home">
+            <a href="/author/home" class="button">Back to Author Home Page</a>
+        </div>
+    </div>
+
+    <script>
+        // Function for form validation
+        function validateForm() {
+            const blogTitle = document.getElementById('blogTitle').value.trim();
+            const authorName = document.getElementById('authorName').value.trim();
+
+            if (!blogTitle || !authorName) {
+                alert("Please fill out all fields before submitting.");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>

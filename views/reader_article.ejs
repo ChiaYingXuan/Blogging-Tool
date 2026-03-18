@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Reader Article Page</title>
+    <link rel="stylesheet" href="/reader.css" />
+  </head>
+  <body class="article-page-body">
+    <div class="container">
+        <!-- Title -->
+        <h1 class="page-title">Reader Article Page</h1>
+
+        <!-- Article details -->
+        <div class="article-container">
+          <h2><%= article.title %></h2>
+          <p><strong>Publication Date:</strong> <%= new Date(article.published_at).toLocaleDateString('en-UK', { year: 'numeric', month: 'numeric', day: 'numeric' }) %> <%= new Date(article.published_at).toLocaleTimeString('en-UK', { hour: '2-digit', minute: '2-digit' }) %></p>
+          <p><strong>Number of Views:</strong> <%= article.reads %></p>
+          <p><strong>Number of Likes:</strong> <%= article.likes %></p>
+          <p><strong>Number of Dislikes:</strong> <%= article.dislikes %></p>
+          <p><%= article.content %></p>
+        </div>
+        
+        <!-- User reactions: like and dislike -->
+        <div class="button-container">
+          <!-- Like button -->
+          <form action="/reader/article/<%= article.id %>/like" method="POST">
+            <div class="form-group">
+              <button type="submit" class="button">Like</button> 
+            </div>
+          </form>
+          <!-- Dislike button -->
+          <form action="/reader/article/<%= article.id %>/dislike" method="POST">
+            <div class="form-group">
+              <button type="submit" class="button">Dislike</button>
+            </div>
+          </form>
+        </div>
+        
+        <!-- Comments section -->
+        <div class="comments-container"> 
+          <% if (comments && comments.length > 0) { %> 
+          <h3>Comments</h3>
+          <ul class="comments-list">
+            <% comments.forEach(comment => { %>
+            <li class="comment-item">
+              <strong><%= comment.name %>:</strong> <%= comment.comment %>
+              <em>(<%= new Date(comment.created_at).toLocaleString() %>)</em>
+            </li>
+            <% }); %>
+          </ul>
+          <% } else { %>
+          <p><strong>No comments yet. Be the first to comment!</strong></p>
+          <% } %>
+        </div>
+
+        <!-- Comments form -->
+        <div class="comments-container">
+          <h3>Add a Comment</h3>
+          <form action="/reader/article/<%= article.id %>/comment" method="POST">
+            <!-- Name of commenter -->
+            <div class="form-group">
+              <label for="commenterName">Name:</label>
+              <input type="text" id="commenterName" name="commenterName" required />
+            </div>
+            <!-- Comment text -->
+            <div class="form-group">
+              <label for="commentText">Comment:</label>
+              <textarea id="commentText" name="commentText" rows="5" required></textarea>
+            </div>
+            <!-- Submit comment button -->
+            <button type="submit" class="button">Submit Comment</button>
+          </form>
+        </div>
+
+        <!-- Back button to Reader Home Page -->
+        <div class="back-to-home">
+            <a href="/reader/home" class="button">Back to Reader Home Page</a>
+        </div>
+    </div>
+  </body>
+</html>
